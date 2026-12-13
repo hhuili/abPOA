@@ -14,11 +14,12 @@ machine_arch = os.popen("uname -m").readlines()[0].rsplit()[0]
 
 if machine_system == "Darwin":
     # note: see https://github.com/pypa/wheel/issues/406
-    simd_flag = ['-march=native', '-D__AVX2__', '-mmacosx-version-min=10.9']
     if machine_arch in ["aarch64", "arm64"]:
-        os.environ['_PYTHON_HOST_PLATFORM'] = "macosx-10.9-arm64"
+        simd_flag = ['-march=armv8-a+simd', '-D__AVX2__', '-mmacosx-version-min=11.0']
+        os.environ['_PYTHON_HOST_PLATFORM'] = "macosx-11.0-arm64"
         os.environ['ARCHFLAGS'] = "-arch arm64"
     else: # x86_64
+        simd_flag = ['-msse4.1', '-mmacosx-version-min=10.9']
         os.environ['_PYTHON_HOST_PLATFORM'] = "macosx-10.9-x86_64"
         os.environ['ARCHFLAGS'] = "-arch x86_64"
 else:
@@ -29,7 +30,7 @@ else:
     elif machine_arch.startswith("riscv"):
         simd_flag = ['-D__AVX2__']
     else: # x86_64
-        simd_flag=['-march=native']
+        simd_flag=['-msse2']
         if os.getenv('SSE4', False):
             simd_flag=['-msse4.1']
         elif os.getenv('SSE2', False):
@@ -49,7 +50,7 @@ sources = [
     'utils.c']
 depends = [
     'abpoa.h', 'abpoa_align.h', 'abpoa_align_simd.h', 
-    'abpoa_graph.h', 'abpoa_output.h', 'abpoa_seed.h', 'abpoa_seq.h', 'abpoa_simd.h',
+    'abpoa_graph.h', 'abpoa_output.h', 'abpoa_seed.h', 'abpoa_seq.h', 'abpoa_simd.h', 'abpoa_simd_internal.h',
     'kalloc.h', 'khash.h', 'kdq.h', 'kseq.h', 'ksort.h', 'kstring.h', 'kvec.h',
     'simd_instruction.h', 'utils.h']
 
@@ -66,7 +67,7 @@ setup(
     # Build instructions
     ext_modules = [
         Extension(
-            "pyabpoa",
+            "telox_pyabpoa",
             sources=[module_src] + [src_dir + x for x in sources],
             include_dirs=[inc_dir],
             depends=[module_dep] + [src_dir + x for x in depends],

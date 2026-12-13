@@ -1,8 +1,9 @@
-import pyabpoa as pa
+import telox_pyabpoa as pa
 
 # @parameters of msa_aligner:
 #   aln_mode='g' # g: global, l: local, e: extension
 #   is_aa=False # set as True if input is amino acid sequence
+#   is_ascii=False # set as True for case-sensitive ASCII tokens
 #   score_matrix='' # file of score matrix, e.g. HOXD70.mtx/BLOSUM62.mtx
 #   match=2
 #   mismatch=4

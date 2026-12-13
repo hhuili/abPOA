@@ -71,6 +71,10 @@ python/example.png
 python/pyabpoa.c
 python/pyabpoa.egg-info/*
 src/pyabpoa.egg-info/*
+telox_pyabpoa.egg-info/
+src/telox_pyabpoa.egg-info/
+__pycache__/
+.pytest_cache/
 python/src/*
 
 # eval file

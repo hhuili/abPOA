@@ -13,10 +13,15 @@ include src/kstring.h
 include src/kvec.h
 include src/abpoa_align_simd.h
 include src/abpoa_simd.h
+include src/abpoa_simd_internal.h
 include src/simd_instruction.h
 include src/utils.h
-recursive-include include/ *.h
+include include/*.h
+recursive-include include/simde/simde *.h
+include include/simde/COPYING
 include python/cabpoa.pxd
-include python/pyabpoa.c
 include python/pyabpoa.pyx
 include python/README.md
+include python/example.py
+include python/test_ascii.py
+include LICENSE

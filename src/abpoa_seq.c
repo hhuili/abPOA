@@ -448,7 +448,7 @@ int abpoa_gfa_parse_S(seg_seq_t *segs,  char *s) {
     if (is_ok) {
         int seg_id, absent;
         for (i = 0; i < seq_len; ++i) {
-            seg_id = abpoa_add_graph_node(abg, ab_char26_table[(int)(seq[i])]);
+            seg_id = abpoa_add_graph_node(abg, ab_char26_table[(uint8_t)(seq[i])]);
             if (i == 0) {
                 khint_t pos = kh_put(str, seg_name2in_id, seg_names->name[seg_names->n_seq-1].s, &absent);
                 if (absent) kh_val(seg_name2in_id, pos) = seg_id;
@@ -504,7 +504,7 @@ int abpoa_gfa_parse_P(abpoa_graph_t *abg, abpoa_seq_t *abs, seg_seq_t *segs, int
                 pos = kh_put(abstr, seg_name2in_id, seg_name->s, &absent);
                 if (absent) { // add node for seg_seq
                     for (i = 0; i < (int)seg_seq->l; ++i) {
-                        id = abpoa_add_graph_node(abg, ab_char26_table[(int)(seg_seq->s[i])]);
+                        id = abpoa_add_graph_node(abg, ab_char26_table[(uint8_t)(seg_seq->s[i])]);
                         if (i == 0) in_id = id;
                         if (i == (int)seg_seq->l-1) out_id = id;
                     }
@@ -537,7 +537,7 @@ int abpoa_gfa_parse_P(abpoa_graph_t *abg, abpoa_seq_t *abs, seg_seq_t *segs, int
                 pos = kh_put(abstr, seg_name2in_id, seg_name->s, &absent);
                 if (absent) { // add node for seg_seq
                     for (i = 0; i < (int)seg_seq->l; ++i) {
-                        id = abpoa_add_graph_node(abg, ab_char26_table[(int)(seg_seq->s[i])]);
+                        id = abpoa_add_graph_node(abg, ab_char26_table[(uint8_t)(seg_seq->s[i])]);
                         if (i == 0) in_id = id;
                         if (i == (int)seg_seq->l-1) out_id = id;
                     }
@@ -579,7 +579,7 @@ int abpoa_fa_parse_seq(abpoa_graph_t *abg, abpoa_seq_t *abs, kstring_t *seq, kst
     for (i = 0; s[i]; ++i) {
         if (s[i] == '-') continue; // gap
         else {
-            base = ab_char26_table[(int)(s[i])];
+            base = ab_char26_table[(uint8_t)(s[i])];
             rank = i;
             cur_id = (*rank2node_id)[rank];
             if (cur_id == 0) {

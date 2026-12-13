@@ -166,7 +166,13 @@ void abpoa_post_set_para(abpoa_para_t *abpt) {
     }
     if (abpt->align_mode == ABPOA_LOCAL_MODE) abpt->wb = -1;
     int i;
-    if (abpt->m > 5) { // for aa sequence
+    if (abpt->m == 129) { // ASCII input from an existing graph or alignment
+        for (i = 0; i < 256; ++i) {
+            ab_char26_table[i] = i < 128 ? i : abpt->m - 1;
+            ab_char256_table[i] = i < 128 ? i : '?';
+        }
+        ab_char256_table[abpt->m] = '-';
+    } else if (abpt->m > 5) { // for aa sequence
         for (i = 0; i < 256; ++i) {
             ab_char26_table[i] = ab_aa26_table[i];
             ab_char256_table[i] = ab_aa256_table[i];

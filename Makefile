@@ -213,4 +213,4 @@ publish_pypi: clean_py sdist
 clean:
 	rm -f $(SRC_DIR)/*.[oa] $(LIB_DIR)/*.[oa] $(BIN)
 clean_py:
-	rm -rf build/ dist/ pyabpoa.egg-info/ python/pyabpoa.c pyabpoa.cpython-*.so
+	rm -rf build/ dist/ pyabpoa.egg-info/ telox_pyabpoa.egg-info/ src/telox_pyabpoa.egg-info/ python/pyabpoa.c pyabpoa.cpython-*.so telox_pyabpoa.cpython-*.so
